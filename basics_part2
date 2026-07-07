@@ -1,0 +1,59 @@
+import cv2,numpy as np
+#addition of images
+rexp=cv2.imread("nebula.jpg",cv2.IMREAD_GRAYSCALE)
+rexa=cv2.imread("random.jpg",cv2.IMREAD_GRAYSCALE)
+cv2.imshow("nebula.jpg",rexp)
+cv2.imshow("random.jpg",rexa)
+
+rexb=cv2.addWeighted(rexp,0.3,rexa,0.7,0)
+cv2.imshow("final",rexb)
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+#subtraction of images
+rexp=cv2.imread("rename.jpg",cv2.IMREAD_GRAYSCALE)
+rexa=cv2.imread("star.jpg",cv2.IMREAD_GRAYSCALE)
+cv2.imshow("star.jpg",rexp)
+cv2.imshow("rename.jpg",rexa)
+card=cv2.subtract(rexa,rexp)
+cv2.imshow("card",card)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+#resizing of images
+oof=cv2.imread("ooof.jpeg",cv2.IMREAD_COLOR)
+cv2.imshow("oof",oof)
+notoof=cv2.resize(oof,(4000,4000))
+cv2.imshow("hi",notoof)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+#erosion of an image
+isant=cv2.imread("random.jpg",cv2.IMREAD_COLOR)
+cv2.imshow("hello",isant)
+kernel=np.ones(( 5,5),np.uint8)
+brim=cv2.erode(isant,kernel)
+cv2.imshow("erodedimage",brim)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+#bordering an image
+rim=cv2.imread("7567.jpeg",cv2.IMREAD_COLOR)
+cv2.imshow("oof",rim)
+#solid border
+jollygood=cv2.copyMakeBorder(rim,9,9,9,9,cv2.BORDER_CONSTANT,value=1)
+#reflective
+ref=cv2.copyMakeBorder(rim,20,20,20,20,cv2.BORDER_REFLECT,value=1)
+#bluring
+#gaussianblur
+guassian= cv2.GaussianBlur(rim,(9,9),0)
+cv2.imshow("hello",guassian)
+#medianblur
+med=cv2.medianBlur(rim,5)
+cv2.imshow("dsnsd",rim)
+cv2.imshow("ref",ref)
+##bilateralblur
+bilateral=cv2.bilateralFilter(rim,9,20100008,970005)
+cv2.imshow("dgf",rim)
+cv2.imshow("borderdimage",jollygood)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+#
